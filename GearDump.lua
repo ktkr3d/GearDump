@@ -73,21 +73,29 @@ local function GetTotalSockets(link)
 end
 
 -- ステータス値を取得
+local function safeNumber(val)
+    if issecretvalue(val) then return 0 end
+    return val or 0
+end
+
+local function round2(val)
+    return math.floor(safeNumber(val) * 100) / 100
+end
+
 local function GetCharacterStats()
-    local round2 = function(val) return math.floor((val or 0) * 100) / 100 end
     return {
-        strength = select(2, UnitStat("player", 1)) or 0,
-        agility = select(2, UnitStat("player", 2)) or 0,
-        stamina = select(2, UnitStat("player", 3)) or 0,
-        intellect = select(2, UnitStat("player", 4)) or 0,
-        critRating = GetCombatRating(CR_CRIT_SPELL) or 0,
+        strength = safeNumber(select(2, UnitStat("player", 1))),
+        agility = safeNumber(select(2, UnitStat("player", 2))),
+        stamina = safeNumber(select(2, UnitStat("player", 3))),
+        intellect = safeNumber(select(2, UnitStat("player", 4))),
+        critRating = safeNumber(GetCombatRating(CR_CRIT_SPELL)),
         critPct = round2(GetSpellCritChance(2)),
-        hasteRating = GetCombatRating(CR_HASTE_SPELL) or 0,
+        hasteRating = safeNumber(GetCombatRating(CR_HASTE_SPELL)),
         hastePct = round2(GetHaste()),
-        masteryRating = GetCombatRating(CR_MASTERY) or 0,
+        masteryRating = safeNumber(GetCombatRating(CR_MASTERY)),
         masteryPct = round2(GetMasteryEffect()),
-        versRating = GetCombatRating(CR_VERSATILITY_DAMAGE_DONE) or 0,
-        versPct = round2(GetCombatRatingBonus(CR_VERSATILITY_DAMAGE_DONE) + GetVersatilityBonus(CR_VERSATILITY_DAMAGE_DONE))
+        versRating = safeNumber(GetCombatRating(CR_VERSATILITY_DAMAGE_DONE)),
+        versPct = round2(safeNumber(GetCombatRatingBonus(CR_VERSATILITY_DAMAGE_DONE)) + safeNumber(GetVersatilityBonus(CR_VERSATILITY_DAMAGE_DONE)))
     }
 end
 
@@ -110,7 +118,7 @@ local function SaveGear()
         updated = date("%Y-%m-%d %H:%M"),
         class = className,
         spec = specName,
-        avgIlvl = math.floor((equippedIlvl or 0) * 100) / 100,
+        avgIlvl = round2(equippedIlvl),
         stats = GetCharacterStats(),
         items = {}
     }

@@ -1,7 +1,7 @@
 ## Interface: 16001, 120107
 ## Title: GearDump
 ## Author: ktkr3d
-## Version: v0.1.1
+## Version: v0.1.2
 ## X-Source: https://github.com/ktkr3d/GearDump
 ## Notes: Save equipped gear across characters and export as text
 ## SavedVariables: GearDumpDB
