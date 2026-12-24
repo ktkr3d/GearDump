@@ -1,2 +1,9 @@
-/.vscode/
+/Libs/
+
 /.release/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
